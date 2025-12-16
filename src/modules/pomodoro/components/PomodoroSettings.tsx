@@ -2,12 +2,30 @@ import React, { useState } from 'react';
 import { usePomodoroStore } from '../store';
 import type { PomodoroConfig } from '../types';
 
-export const PomodoroSettings: React.FC = () => {
-  const { config, updateConfig } = usePomodoroStore();
+interface PomodoroSettingsProps {
+  onClose?: () => void;
+}
+
+export const PomodoroSettings: React.FC<PomodoroSettingsProps> = ({ onClose }) => {
+  const { config, updateConfig, resetPomodoro } = usePomodoroStore();
   const [localConfig, setLocalConfig] = useState<PomodoroConfig>(config);
 
   const handleSave = () => {
     updateConfig(localConfig);
+    onClose?.();
+  };
+
+  const handleCancel = () => {
+    setLocalConfig(config);
+    onClose?.();
+  };
+
+  const handleReset = () => {
+    if (confirm('Deseja resetar todo o histórico do Pomodoro?\n\nIsso irá limpar todas as sessões e recomeçar do zero. Esta ação não pode ser desfeita.')) {
+      resetPomodoro();
+      alert('Pomodoro resetado! Agora você pode começar do zero.');
+      onClose?.();
+    }
   };
 
   const handleChange = (key: keyof PomodoroConfig, value: any) => {
@@ -15,8 +33,7 @@ export const PomodoroSettings: React.FC = () => {
   };
 
   return (
-    <div className="card" role="region" aria-label="Configurações do Pomodoro">
-      <h2 className="text-2xl font-bold mb-6">Configurações do Pomodoro</h2>
+    <div role="region" aria-label="Configurações do Pomodoro">
       
       <div className="space-y-6">
         {/* Tempos */}
@@ -169,6 +186,42 @@ export const PomodoroSettings: React.FC = () => {
           </div>
         </div>
 
+        {/* Resetar Pomodoro */}
+        <div style={{ 
+          borderTop: '1px solid var(--color-border)', 
+          paddingTop: '1.5rem',
+          marginTop: '1rem' 
+        }}>
+          <h3 className="text-lg font-semibold mb-3" style={{ color: 'var(--color-text-primary)' }}>
+            Zona de Perigo
+          </h3>
+          <p style={{ 
+            fontSize: '0.875rem', 
+            color: 'var(--color-text-secondary)',
+            marginBottom: '1rem' 
+          }}>
+            Resetar irá limpar todo o histórico de sessões e recomeçar os ciclos do zero.
+          </p>
+          <button
+            onClick={handleReset}
+            style={{
+              padding: '0.5rem 1rem',
+              backgroundColor: '#ef4444',
+              color: 'white',
+              border: 'none',
+              borderRadius: 'var(--border-radius)',
+              cursor: 'pointer',
+              fontSize: '0.875rem',
+              fontWeight: '500',
+              transition: 'opacity 150ms ease',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
+            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+          >
+            Resetar Histórico
+          </button>
+        </div>
+
         {/* Ações */}
         <div className="flex gap-4 pt-4">
           <button
@@ -177,12 +230,14 @@ export const PomodoroSettings: React.FC = () => {
           >
             Salvar Configurações
           </button>
-          <button
-            onClick={() => setLocalConfig(config)}
-            className="btn btn-secondary"
-          >
-            Cancelar
-          </button>
+          {onClose && (
+            <button
+              onClick={handleCancel}
+              className="btn btn-secondary"
+            >
+              Cancelar
+            </button>
+          )}
         </div>
       </div>
     </div>

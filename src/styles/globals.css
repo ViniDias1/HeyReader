@@ -2,92 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
-/* CSS Variables para Temas Customizáveis */
-:root {
-  /* Cores principais */
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-accent: #ec4899;
-  --color-background: #ffffff;
-  --color-surface: #f3f4f6;
-  --color-text-primary: #111827;
-  --color-text-secondary: #6b7280;
+/* ======================================================
+   CSS VARIABLES — SISTEMA DE TEMAS (ACESSÍVEL E LEGÍVEL)
+   ====================================================== */
 
-  /* Tipografia */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+:root {
+  /* 🎨 Cores principais */
+  --color-primary: #2563eb;      /* Azul forte, legível */
+  --color-secondary: #7c3aed;
+  --color-accent: #db2777;
+
+  /* 🧱 Fundos */
+  --color-background: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-surface-hover: #e2e8f0;
+
+  /* ✍️ Texto */
+  --color-text-primary: #0f172a;   /* Alto contraste (AAA) */
+  --color-text-secondary: #334155; /* Subtítulos e labels */
+  --color-text-muted: #64748b;     /* Infos auxiliares */
+
+  /* 🔲 Bordas */
+  --color-border: #e2e8f0;
+
+  /* 🖋️ Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-mono: 'Monaco', 'Courier New', monospace;
 
-  /* Densidade de espaçamento */
+  /* 📐 Densidade */
   --spacing-density-compact: 0.5rem;
   --spacing-density-normal: 1rem;
   --spacing-density-relaxed: 1.5rem;
 
-  /* Bordas e sombras */
+  /* 🧩 Bordas e sombras */
   --border-radius: 0.5rem;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 20px -4px rgb(0 0 0 / 0.12);
 
-  /* Transições */
-  --transition-fast: 150ms ease-in-out;
-  --transition-normal: 300ms ease-in-out;
-  --transition-slow: 500ms ease-in-out;
+  /* ⏱️ Transições */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
 }
 
-/* Tema Escuro */
+/* ======================================================
+   🌚 TEMA ESCURO — LEITURA LONGA
+   ====================================================== */
+
 .dark {
   --color-primary: #60a5fa;
   --color-secondary: #a78bfa;
   --color-accent: #f472b6;
-  --color-background: #111827;
-  --color-surface: #1f2937;
-  --color-text-primary: #f9fafb;
-  --color-text-secondary: #9ca3af;
+
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-surface-hover: #334155;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5f5;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #334155;
 }
 
-/* Temas Customizados */
+/* ======================================================
+   ☀️ SOLARIZED LIGHT (CORRIGIDO)
+   ====================================================== */
+
 .theme-solarized-light {
-  --color-primary: #268bd2;
-  --color-secondary: #2aa198;
-  --color-accent: #d33682;
+  --color-primary: #2563eb;
+  --color-secondary: #0d9488;
+  --color-accent: #db2777;
+
   --color-background: #fdf6e3;
   --color-surface: #eee8d5;
-  --color-text-primary: #657b83;
-  --color-text-secondary: #93a1a1;
+  --color-surface-hover: #e0dcc7;
+
+  --color-text-primary: #073642;
+  --color-text-secondary: #586e75;
+  --color-text-muted: #93a1a1;
+
+  --color-border: #e0dcc7;
 }
+
+/* ======================================================
+   🌑 SOLARIZED DARK (CORRIGIDO)
+   ====================================================== */
 
 .theme-solarized-dark {
-  --color-primary: #268bd2;
-  --color-secondary: #2aa198;
-  --color-accent: #d33682;
+  --color-primary: #60a5fa;
+  --color-secondary: #2dd4bf;
+  --color-accent: #f472b6;
+
   --color-background: #002b36;
   --color-surface: #073642;
-  --color-text-primary: #839496;
-  --color-text-secondary: #586e75;
+  --color-surface-hover: #0f3a44;
+
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+
+  --color-border: #0f3a44;
 }
 
+/* ======================================================
+   🎯 FOCUS THEME (ALTA CONCENTRAÇÃO)
+   ====================================================== */
+
 .theme-focus {
-  --color-primary: #059669;
-  --color-secondary: #0891b2;
+  --color-primary: #16a34a;
+  --color-secondary: #0284c7;
   --color-accent: #f59e0b;
+
   --color-background: #fafaf9;
-  --color-surface: #f5f5f4;
-  --color-text-primary: #1c1917;
-  --color-text-secondary: #78716c;
+  --color-surface: #f4f4f5;
+  --color-surface-hover: #e4e4e7;
+
+  --color-text-primary: #18181b;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #71717a;
+
+  --color-border: #e4e4e7;
 }
+
+/* ======================================================
+   🧘 MINIMAL (ALTO CONTRASTE REAL)
+   ====================================================== */
 
 .theme-minimal {
   --color-primary: #000000;
-  --color-secondary: #404040;
-  --color-accent: #808080;
+  --color-secondary: #262626;
+  --color-accent: #737373;
+
   --color-background: #ffffff;
-  --color-surface: #fafafa;
+  --color-surface: #f8f8f8;
+  --color-surface-hover: #e5e5e5;
+
   --color-text-primary: #000000;
-  --color-text-secondary: #666666;
+  --color-text-secondary: #262626;
+  --color-text-muted: #737373;
+
+  --color-border: #e5e5e5;
 }
 
-/* Base Styles */
+/* ======================================================
+   🌍 BASE STYLES
+   ====================================================== */
+
 @layer base {
   html, body, #root {
     margin: 0;
@@ -97,115 +161,134 @@
   }
 
   body {
-    @apply bg-background text-text-primary;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
     font-family: var(--font-sans);
-    transition: background-color var(--transition-normal), color var(--transition-normal);
+    transition:
+      background-color var(--transition-normal),
+      color var(--transition-normal);
   }
 
-  /* Acessibilidade: Alto Contraste */
+  /* ♿ Alto contraste forçado */
   @media (prefers-contrast: high) {
     :root {
       --color-text-primary: #000000;
       --color-background: #ffffff;
     }
-    
+
     .dark {
       --color-text-primary: #ffffff;
       --color-background: #000000;
     }
   }
 
-  /* Acessibilidade: Redução de Movimento */
+  /* 💤 Redução de movimento */
   @media (prefers-reduced-motion: reduce) {
     * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
 }
 
-/* Componentes Customizados */
+/* ======================================================
+   🧩 COMPONENTES
+   ====================================================== */
+
 @layer components {
   .card {
-    @apply bg-surface rounded-lg shadow-md p-6 transition-all;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
   }
 
   .btn {
-    @apply px-4 py-2 rounded-md font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: opacity var(--transition-fast);
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:opacity-90 focus:ring-primary;
+    background-color: var(--color-primary);
+    color: #ffffff;
   }
 
   .btn-secondary {
-    @apply bg-secondary text-white hover:opacity-90 focus:ring-secondary;
+    background-color: var(--color-secondary);
+    color: #ffffff;
   }
 
   .input {
-    @apply w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-background text-text-primary;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
   }
 
-  /* Layout Densidade */
-  .density-compact {
-    padding: var(--spacing-density-compact);
+  .input::placeholder {
+    color: var(--color-text-muted);
   }
 
-  .density-normal {
-    padding: var(--spacing-density-normal);
+  /* Botão de limpar busca */
+  .search-clear-button:hover {
+    background-color: var(--color-surface-hover);
   }
 
-  .density-relaxed {
-    padding: var(--spacing-density-relaxed);
+  .search-clear-button:hover svg {
+    color: var(--color-text-primary);
   }
 
-  /* Scrollbar customizada */
+  .search-clear-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .search-clear-button:hover svg {
+    color: var(--color-text-primary);
+  }
+
+  .search-clear-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* 📐 Densidade */
+  .density-compact { padding: var(--spacing-density-compact); }
+  .density-normal { padding: var(--spacing-density-normal); }
+  .density-relaxed { padding: var(--spacing-density-relaxed); }
+
+  /* 🧵 Scrollbar */
   .custom-scrollbar::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    @apply bg-surface;
+    background-color: var(--color-surface);
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-gray-400 rounded-full;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-500;
+    background-color: var(--color-text-muted);
+    border-radius: 999px;
   }
 }
 
-/* Animações */
+/* ======================================================
+   ✨ ANIMAÇÕES (LEVE)
+   ====================================================== */
+
 @layer utilities {
   .animate-fade-in {
-    animation: fadeIn var(--transition-normal) ease-in;
-  }
-
-  .animate-slide-up {
-    animation: slideUp var(--transition-normal) ease-out;
+    animation: fadeIn 250ms ease;
   }
 
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes slideUp {
-    from {
-      transform: translateY(20px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }

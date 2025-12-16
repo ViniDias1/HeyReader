@@ -7,7 +7,7 @@ interface BookListProps {
 }
 
 export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
-  const { books, filters, setFilters, selectBook } = useLibraryStore();
+  const { books, filters, setFilters, selectBook, deleteBook } = useLibraryStore();
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredBooks = books.filter((book) => {
@@ -89,18 +89,7 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
               role="article"
               aria-label={`Livro: ${book.title} por ${book.author}`}
             >
-              <div 
-                className="cursor-pointer"
-                onClick={() => selectBook(book)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    selectBook(book);
-                  }
-                }}
-              >
-                <div className="flex gap-4">
+              <div className="flex gap-4">
                 {/* Capa do Livro */}
                 <div className="flex-shrink-0">
                   {book.coverUrl ? (
@@ -159,31 +148,70 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
                   )}
                 </div>
               </div>
-              </div>
 
-              {/* Botão de Editar */}
-              {onEdit && (
-                <div className="mt-4 pt-4 border-t border-surface flex justify-end">
+              {/* Botões de Ação */}
+              <div className="mt-4 pt-4 border-t border-surface flex justify-end gap-2">
+                {onEdit && (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       onEdit(book);
                     }}
-                    className="btn"
                     style={{ 
-                      fontSize: '1rem', 
-                      padding: '0.5rem 0.75rem',
+                      padding: '0.5rem',
                       backgroundColor: 'transparent',
-                      color: 'var(--color-text-secondary)',
                       border: 'none',
-                      cursor: 'pointer'
+                      cursor: 'pointer',
+                      lineHeight: 1,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center'
                     }}
                     title="Editar livro"
+                    aria-label="Editar livro"
                   >
-                    ✏️
+                    <img 
+                      src="https://img.icons8.com/?size=100&id=HIm1yQqzPuwk&format=png&color=FFFFFF" 
+                      alt="Editar"
+                      style={{ 
+                        width: '20px', 
+                        height: '20px',
+                        opacity: 0.6
+                      }}
+                    />
                   </button>
-                </div>
-              )}
+                )}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (window.confirm(`Tem certeza que deseja excluir o livro "${book.title}"?\n\nEsta ação não pode ser desfeita.`)) {
+                      deleteBook(book.id);
+                    }
+                  }}
+                  style={{ 
+                    padding: '0.5rem',
+                    backgroundColor: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    lineHeight: 1,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                  title="Excluir livro"
+                  aria-label="Excluir livro"
+                >
+                  <img 
+                    src="https://img.icons8.com/?size=100&id=99933&format=png&color=FA5252" 
+                    alt="Excluir"
+                    style={{ 
+                      width: '20px', 
+                      height: '20px',
+                      opacity: 0.8
+                    }}
+                  />
+                </button>
+              </div>
 
               {/* Categorias */}
               {book.categories.length > 0 && (

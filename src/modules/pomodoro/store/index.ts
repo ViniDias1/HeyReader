@@ -14,6 +14,7 @@ interface PomodoroStore extends PomodoroState {
   stopTimer: () => void;
   tick: () => void;
   completeSession: () => void;
+  resetPomodoro: () => void;
   
   // Actions - Config
   updateConfig: (config: Partial<PomodoroConfig>) => void;
@@ -49,18 +50,26 @@ export const usePomodoroStore = create<PomodoroStore>()(
       sessions: [],
 
       startTimer: () => {
-        const { config, currentCycle, totalCycles } = get();
+        const { config, currentCycle, totalCycles, sessions } = get();
+        
+        // Verifica qual foi a última sessão completada
+        const lastCompletedSession = sessions.filter(s => s.completed).slice(-1)[0];
         
         let sessionType: PomodoroSession['type'] = 'focus';
         let duration = config.focusTime;
 
-        if (currentCycle > 0 && currentCycle % config.cyclesUntilLongBreak === 0) {
-          sessionType = 'long-break';
-          duration = config.longBreak;
-        } else if (currentCycle > 0) {
-          sessionType = 'short-break';
-          duration = config.shortBreak;
+        // Se a última sessão completada foi de foco, inicia uma pausa
+        if (lastCompletedSession && lastCompletedSession.type === 'focus') {
+          // Verifica se deve ser pausa longa ou curta
+          if (currentCycle > 0 && currentCycle % config.cyclesUntilLongBreak === 0) {
+            sessionType = 'long-break';
+            duration = config.longBreak;
+          } else {
+            sessionType = 'short-break';
+            duration = config.shortBreak;
+          }
         }
+        // Caso contrário, inicia sessão de foco (padrão)
 
         const newSession: PomodoroSession = {
           id: crypto.randomUUID(),
@@ -157,6 +166,18 @@ export const usePomodoroStore = create<PomodoroStore>()(
         set((state) => ({
           config: { ...state.config, ...configUpdates },
         }));
+      },
+
+      resetPomodoro: () => {
+        set({
+          isRunning: false,
+          isPaused: false,
+          currentSession: undefined,
+          timeRemaining: 0,
+          currentCycle: 0,
+          totalCycles: 0,
+          sessions: [],
+        });
       },
 
       getStats: () => {

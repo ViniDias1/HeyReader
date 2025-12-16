@@ -13,6 +13,7 @@ interface AuthorsState {
   getRecentAuthors: (limit?: number) => Author[];
   getAllAuthors: () => Author[];
   deleteAuthor: (authorId: string) => void;
+  updateAuthor: (authorId: string, newName: string) => void;
 }
 
 export const useAuthorsStore = create<AuthorsState>()(
@@ -121,6 +122,21 @@ export const useAuthorsStore = create<AuthorsState>()(
 
       deleteAuthor: (authorId: string) => {
         set({ authors: get().authors.filter((a) => a.id !== authorId) });
+      },
+
+      updateAuthor: (authorId: string, newName: string) => {
+        const trimmedName = newName.trim();
+        if (!trimmedName) {
+          throw new Error('Nome do autor não pode estar vazio');
+        }
+
+        set({
+          authors: get().authors.map((a) =>
+            a.id === authorId
+              ? { ...a, name: trimmedName, lastUsed: new Date().toISOString() }
+              : a
+          ),
+        });
       },
     }),
     {

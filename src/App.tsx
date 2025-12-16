@@ -4,7 +4,6 @@ import { BookForm } from './modules/library/components/BookForm';
 import { AuthorsManager } from './modules/library/components/AuthorsManager';
 import { ReadingSession } from './modules/reading/components/ReadingSession';
 import { PomodoroTimer } from './modules/pomodoro/components/PomodoroTimer';
-import { PomodoroSettings } from './modules/pomodoro/components/PomodoroSettings';
 import { ThemeSelector } from './modules/themes/components/ThemeSelector';
 import { useThemeStore } from './modules/themes/store';
 import './styles/globals.css';
@@ -145,10 +144,7 @@ function App() {
         {currentView === 'pomodoro' && (
           <div>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Timer Pomodoro</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <PomodoroTimer />
-              <PomodoroSettings />
-            </div>
+            <PomodoroTimer />
           </div>
         )}
         
