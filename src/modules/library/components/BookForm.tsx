@@ -143,19 +143,46 @@ export const BookForm: React.FC<BookFormProps> = ({ book, onClose }) => {
 
           {/* Status */}
           <div>
-            <label htmlFor="status" className="block text-sm font-medium mb-2">
+            <label className="block text-sm font-medium mb-3">
               Status
             </label>
-            <select
-              id="status"
-              value={formData.status}
-              onChange={(e) => handleChange('status', e.target.value)}
-              className="input"
-            >
-              <option value="pending">Pendente</option>
-              <option value="reading">Lendo</option>
-              <option value="completed">Concluído</option>
-            </select>
+            <div style={{ display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                onClick={() => handleChange('status', 'pending')}
+                className={`btn ${formData.status === 'pending' ? 'btn-primary' : 'btn-ghost'}`}
+                style={{
+                  fontSize: 'var(--text-sm)',
+                  padding: 'var(--space-2) var(--space-4)',
+                }}
+              >
+                🔖 Quero Ler
+              </button>
+              
+              <button
+                type="button"
+                onClick={() => handleChange('status', 'reading')}
+                className={`btn ${formData.status === 'reading' ? 'btn-primary' : 'btn-ghost'}`}
+                style={{
+                  fontSize: 'var(--text-sm)',
+                  padding: 'var(--space-2) var(--space-4)',
+                }}
+              >
+                📖 Lendo
+              </button>
+              
+              <button
+                type="button"
+                onClick={() => handleChange('status', 'completed')}
+                className={`btn ${formData.status === 'completed' ? 'btn-primary' : 'btn-ghost'}`}
+                style={{
+                  fontSize: 'var(--text-sm)',
+                  padding: 'var(--space-2) var(--space-4)',
+                }}
+              >
+                ✓ Concluído
+              </button>
+            </div>
           </div>
 
           {/* Categorias */}

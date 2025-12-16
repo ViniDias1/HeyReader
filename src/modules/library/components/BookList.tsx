@@ -24,11 +24,23 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
     return true;
   });
 
-  const getStatusColor = (status: Book['status']) => {
+  const getStatusStyle = (status: Book['status']) => {
     switch (status) {
-      case 'reading': return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200';
-      case 'completed': return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200';
-      case 'pending': return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+      case 'reading': 
+        return {
+          bg: 'rgba(99, 102, 241, 0.1)',
+          color: 'var(--color-primary)',
+        };
+      case 'completed': 
+        return {
+          bg: 'rgba(16, 185, 129, 0.1)',
+          color: 'var(--color-success)',
+        };
+      case 'pending': 
+        return {
+          bg: 'var(--color-surface-hover)',
+          color: 'var(--color-text-tertiary)',
+        };
     }
   };
 
@@ -41,10 +53,14 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
   };
 
   return (
-    <div className="space-y-6" role="region" aria-label="Lista de livros">
-      {/* Barra de Pesquisa e Filtros */}
-      <div className="card">
-        <div className="space-y-4">
+    <div style={{ maxWidth: 'var(--max-content-width)', margin: '0 auto' }}>
+      {/* Header com busca e filtros */}
+      <div 
+        className="card card-flat"
+        style={{ marginBottom: 'var(--space-8)' }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          {/* Campo de busca */}
           <div>
             <label htmlFor="search" className="sr-only">Buscar livros</label>
             <input
@@ -54,58 +70,201 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="input"
-              aria-label="Campo de busca de livros"
+              style={{
+                fontSize: 'var(--text-base)',
+                padding: 'var(--space-3) var(--space-4)',
+              }}
             />
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <select
-              value={filters.status || ''}
-              onChange={(e) => setFilters({ status: e.target.value as Book['status'] || undefined })}
-              className="input w-auto"
-              aria-label="Filtrar por status"
+          {/* Filtros - Botões diretos */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+            <button
+              onClick={() => setFilters({ status: undefined })}
+              className={`btn ${!filters.status ? 'btn-primary' : 'btn-ghost'}`}
+              style={{
+                fontSize: 'var(--text-sm)',
+                padding: 'var(--space-2) var(--space-4)',
+              }}
             >
-              <option value="">Todos os status</option>
-              <option value="reading">Lendo</option>
-              <option value="pending">Pendente</option>
-              <option value="completed">Concluído</option>
-            </select>
+              Todos
+            </button>
+            
+            <button
+              onClick={() => setFilters({ status: 'reading' })}
+              className={`btn ${filters.status === 'reading' ? 'btn-primary' : 'btn-ghost'}`}
+              style={{
+                fontSize: 'var(--text-sm)',
+                padding: 'var(--space-2) var(--space-4)',
+              }}
+            >
+              📖 Lendo
+            </button>
+            
+            <button
+              onClick={() => setFilters({ status: 'completed' })}
+              className={`btn ${filters.status === 'completed' ? 'btn-primary' : 'btn-ghost'}`}
+              style={{
+                fontSize: 'var(--text-sm)',
+                padding: 'var(--space-2) var(--space-4)',
+              }}
+            >
+              ✓ Concluído
+            </button>
+            
+            <button
+              onClick={() => setFilters({ status: 'pending' })}
+              className={`btn ${filters.status === 'pending' ? 'btn-primary' : 'btn-ghost'}`}
+              style={{
+                fontSize: 'var(--text-sm)',
+                padding: 'var(--space-2) var(--space-4)',
+              }}
+            >
+              🔖 Quero Ler
+            </button>
+            
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="btn btn-ghost btn-sm"
+                style={{
+                  marginLeft: 'auto',
+                }}
+              >
+                ✕ Limpar busca
+              </button>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Lista de Livros */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredBooks.length === 0 ? (
-          <div className="col-span-full text-center py-12 text-text-secondary">
-            <p className="text-lg">Nenhum livro encontrado</p>
-            <p className="text-sm mt-2">Adicione livros à sua biblioteca para começar</p>
-          </div>
-        ) : (
-          filteredBooks.map((book) => (
-            <article
-              key={book.id}
-              className="card hover:shadow-lg transition-all"
-              role="article"
-              aria-label={`Livro: ${book.title} por ${book.author}`}
-            >
-              <div className="flex gap-4">
-                {/* Capa do Livro */}
-                <div className="flex-shrink-0">
+      {/* Grid de livros */}
+      {filteredBooks.length === 0 ? (
+        <div 
+          className="card"
+          style={{ 
+            textAlign: 'center', 
+            padding: 'var(--space-16) var(--space-6)',
+          }}
+        >
+          <svg
+            style={{
+              width: '64px',
+              height: '64px',
+              margin: '0 auto var(--space-4)',
+              color: 'var(--color-text-muted)',
+            }}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
+          </svg>
+          <h3 style={{ 
+            fontSize: 'var(--text-xl)', 
+            fontWeight: '600',
+            color: 'var(--color-text-primary)',
+            marginBottom: 'var(--space-2)',
+          }}>
+            Nenhum livro encontrado
+          </h3>
+          <p style={{ 
+            fontSize: 'var(--text-base)', 
+            color: 'var(--color-text-secondary)',
+          }}>
+            {searchQuery || filters.status 
+              ? 'Tente ajustar os filtros de busca' 
+              : 'Adicione livros à sua biblioteca para começar'}
+          </p>
+        </div>
+      ) : (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
+            gap: 'var(--space-4)',
+          }}
+        >
+          {filteredBooks.map((book) => {
+            const statusStyle = getStatusStyle(book.status);
+            const progressPercent = book.totalPages > 0 
+              ? (book.currentPage / book.totalPages) * 100 
+              : 0;
+
+            return (
+              <article
+                key={book.id}
+                className="card card-hover animate-fade-in"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  height: '100%',
+                  position: 'relative',
+                  overflow: 'visible',
+                }}
+              >
+                {/* Capa do livro */}
+                <div
+                  style={{
+                    width: '100%',
+                    aspectRatio: '3/4',
+                    borderRadius: 'var(--radius-md)',
+                    overflow: 'hidden',
+                    marginBottom: 'var(--space-3)',
+                    backgroundColor: 'var(--color-surface-hover)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'relative',
+                  }}
+                >
                   {book.coverUrl ? (
-                    <img
-                      src={book.coverUrl}
-                      alt={`Capa de ${book.title}`}
-                      className="w-24 h-32 object-cover rounded"
-                    />
+                    <>
+                      <img
+                        src={book.coverUrl}
+                        alt={`Capa de ${book.title}`}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                        }}
+                      />
+                      {/* Badge de status com backdrop blur sobre a imagem */}
+                      <div
+                        className="badge"
+                        style={{
+                          position: 'absolute',
+                          top: 'var(--space-3)',
+                          right: 'var(--space-3)',
+                          backgroundColor: statusStyle.color,
+                          color: 'white',
+                          fontWeight: '700',
+                          fontSize: 'var(--text-xs)',
+                          backdropFilter: 'blur(8px)',
+                          WebkitBackdropFilter: 'blur(8px)',
+                          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+                          border: '1px solid rgba(255, 255, 255, 0.2)',
+                        }}
+                      >
+                        {getStatusLabel(book.status)}
+                      </div>
+                    </>
                   ) : (
-                    <div className="w-24 h-32 bg-surface rounded flex items-center justify-center">
+                    <>
                       <svg
-                        className="w-12 h-12 text-text-secondary"
+                        style={{
+                          width: '48px',
+                          height: '48px',
+                          color: 'var(--color-text-muted)',
+                        }}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
-                        aria-hidden="true"
                       >
                         <path
                           strokeLinecap="round"
@@ -114,30 +273,93 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
                           d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
                         />
                       </svg>
-                    </div>
+                      {/* Badge de status para cards sem imagem */}
+                      <div
+                        className="badge"
+                        style={{
+                          position: 'absolute',
+                          top: 'var(--space-3)',
+                          right: 'var(--space-3)',
+                          backgroundColor: statusStyle.bg,
+                          color: statusStyle.color,
+                          fontWeight: '600',
+                        }}
+                      >
+                        {getStatusLabel(book.status)}
+                      </div>
+                    </>
                   )}
                 </div>
 
-                {/* Informações do Livro */}
-                <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-lg truncate mb-1">{book.title}</h3>
-                  <p className="text-text-secondary text-sm truncate mb-2">{book.author}</p>
-                  
-                  <span className={`inline-block px-2 py-1 rounded text-xs font-medium ${getStatusColor(book.status)}`}>
-                    {getStatusLabel(book.status)}
-                  </span>
+                {/* Info do livro */}
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                  <h3
+                    className="truncate"
+                    style={{
+                      fontSize: 'var(--text-base)',
+                      fontWeight: '700',
+                      color: 'var(--color-text-primary)',
+                      marginBottom: 'var(--space-1)',
+                    }}
+                    title={book.title}
+                  >
+                    {book.title}
+                  </h3>
+                  <p
+                    className="truncate"
+                    style={{
+                      fontSize: 'var(--text-sm)',
+                      color: 'var(--color-text-secondary)',
+                      marginBottom: 'var(--space-3)',
+                    }}
+                    title={book.author}
+                  >
+                    {book.author}
+                  </p>
 
-                  {/* Progresso */}
+                  {/* Progresso de leitura */}
                   {book.status === 'reading' && (
-                    <div className="mt-3">
-                      <div className="flex justify-between text-xs text-text-secondary mb-1">
-                        <span>{book.currentPage} de {book.totalPages} páginas</span>
-                        <span>{Math.round((book.currentPage / book.totalPages) * 100)}%</span>
+                    <div style={{ marginTop: 'auto', marginBottom: 'var(--space-3)' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          marginBottom: 'var(--space-2)',
+                        }}
+                      >
+                        <span style={{ 
+                          fontSize: 'var(--text-xs)', 
+                          color: 'var(--color-text-secondary)',
+                          fontWeight: '500',
+                        }}>
+                          {book.currentPage} / {book.totalPages} páginas
+                        </span>
+                        <span style={{ 
+                          fontSize: 'var(--text-xs)', 
+                          fontWeight: '700',
+                          color: 'var(--color-primary)',
+                        }}>
+                          {Math.round(progressPercent)}%
+                        </span>
                       </div>
-                      <div className="w-full bg-surface rounded-full h-2">
+                      <div
+                        style={{
+                          width: '100%',
+                          height: '6px',
+                          backgroundColor: 'var(--color-surface-hover)',
+                          borderRadius: 'var(--radius-full)',
+                          overflow: 'hidden',
+                        }}
+                      >
                         <div
-                          className="bg-primary h-2 rounded-full transition-all"
-                          style={{ width: `${(book.currentPage / book.totalPages) * 100}%` }}
+                          style={{
+                            width: `${progressPercent}%`,
+                            height: '100%',
+                            backgroundColor: 'var(--color-primary)',
+                            borderRadius: 'var(--radius-full)',
+                            transition: 'width var(--transition-base)',
+                          }}
                           role="progressbar"
                           aria-valuenow={book.currentPage}
                           aria-valuemin={0}
@@ -146,90 +368,104 @@ export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
                       </div>
                     </div>
                   )}
-                </div>
-              </div>
 
-              {/* Botões de Ação */}
-              <div className="mt-4 pt-4 border-t border-surface flex justify-end gap-2">
-                {onEdit && (
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onEdit(book);
-                    }}
-                    style={{ 
-                      padding: '0.5rem',
-                      backgroundColor: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      lineHeight: 1,
+                  {/* Categorias */}
+                  {book.categories.length > 0 && (
+                    <div style={{ 
+                      display: 'flex', 
+                      flexWrap: 'wrap', 
+                      gap: 'var(--space-2)',
+                      marginBottom: 'var(--space-4)',
+                    }}>
+                      {book.categories.slice(0, 3).map((category) => (
+                        <span
+                          key={category}
+                          className="badge badge-secondary"
+                          style={{
+                            fontSize: 'var(--text-xs)',
+                          }}
+                        >
+                          {category}
+                        </span>
+                      ))}
+                      {book.categories.length > 3 && (
+                        <span
+                          className="badge badge-secondary"
+                          style={{ fontSize: 'var(--text-xs)' }}
+                        >
+                          +{book.categories.length - 3}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Ações */}
+                  <div
+                    style={{
                       display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
+                      gap: 'var(--space-2)',
+                      paddingTop: 'var(--space-4)',
+                      borderTop: '1px solid var(--color-border-light)',
+                      marginTop: 'auto',
                     }}
-                    title="Editar livro"
-                    aria-label="Editar livro"
                   >
-                    <img 
-                      src="https://img.icons8.com/?size=100&id=HIm1yQqzPuwk&format=png&color=FFFFFF" 
-                      alt="Editar"
-                      style={{ 
-                        width: '20px', 
-                        height: '20px',
-                        opacity: 0.6
+                    {onEdit && (
+                      <button
+                        onClick={() => onEdit(book)}
+                        className="btn btn-ghost btn-sm"
+                        style={{ flex: 1 }}
+                      >
+                        <svg
+                          width="16"
+                          height="16"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                          />
+                        </svg>
+                        Editar
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        if (window.confirm(`Excluir "${book.title}"?\n\nEsta ação não pode ser desfeita.`)) {
+                          deleteBook(book.id);
+                        }
                       }}
-                    />
-                  </button>
-                )}
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (window.confirm(`Tem certeza que deseja excluir o livro "${book.title}"?\n\nEsta ação não pode ser desfeita.`)) {
-                      deleteBook(book.id);
-                    }
-                  }}
-                  style={{ 
-                    padding: '0.5rem',
-                    backgroundColor: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                    lineHeight: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center'
-                  }}
-                  title="Excluir livro"
-                  aria-label="Excluir livro"
-                >
-                  <img 
-                    src="https://img.icons8.com/?size=100&id=99933&format=png&color=FA5252" 
-                    alt="Excluir"
-                    style={{ 
-                      width: '20px', 
-                      height: '20px',
-                      opacity: 0.8
-                    }}
-                  />
-                </button>
-              </div>
-
-              {/* Categorias */}
-              {book.categories.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {book.categories.map((category) => (
-                    <span
-                      key={category}
-                      className="text-xs px-2 py-1 bg-surface rounded"
+                      className="btn btn-ghost btn-sm"
+                      style={{ 
+                        color: 'var(--color-accent)',
+                      }}
                     >
-                      {category}
-                    </span>
-                  ))}
+                      <svg
+                        width="16"
+                        height="16"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                        />
+                      </svg>
+                      Excluir
+                    </button>
+                  </div>
                 </div>
-              )}
-            </article>
-          ))
-        )}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

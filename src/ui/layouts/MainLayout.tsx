@@ -13,16 +13,27 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, sidebar }) => 
   const showSidebar = sidebarVisible && !isFullscreen && sidebar;
 
   return (
-    <div className="min-h-screen w-full" style={{ 
-      backgroundColor: 'var(--color-background)', 
-      color: 'var(--color-text-primary)' 
-    }}>
-      <div className="flex h-screen overflow-hidden">
-        {/* Sidebar */}
+    <div 
+      style={{ 
+        minHeight: '100vh',
+        width: '100%',
+        backgroundColor: 'var(--color-background)', 
+        color: 'var(--color-text-primary)',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+        {/* Sidebar Left */}
         {showSidebar && sidebarPosition === 'left' && (
           <aside
-            className="w-64 overflow-y-auto"
-            style={{ backgroundColor: 'var(--color-surface)' }}
+            style={{
+              width: 'var(--sidebar-width)',
+              flexShrink: 0,
+              overflow: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
             role="complementary"
             aria-label="Barra lateral"
           >
@@ -32,10 +43,22 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, sidebar }) => 
 
         {/* Main Content */}
         <main
-          className="flex-1 overflow-y-auto"
+          style={{
+            flex: 1,
+            overflow: 'auto',
+            position: 'relative',
+          }}
+          className="scrollbar-custom"
           role="main"
         >
-          <div className={`container mx-auto p-6 ${mode === 'minimal' ? 'max-w-4xl' : 'max-w-7xl'}`}>
+          <div 
+            style={{
+              padding: 'var(--space-8) var(--space-6)',
+              maxWidth: mode === 'minimal' ? 'var(--max-reading-width)' : 'var(--max-content-width)',
+              margin: '0 auto',
+              width: '100%',
+            }}
+          >
             {children}
           </div>
         </main>
@@ -43,8 +66,13 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children, sidebar }) => 
         {/* Sidebar Right */}
         {showSidebar && sidebarPosition === 'right' && (
           <aside
-            className="w-64 overflow-y-auto"
-            style={{ backgroundColor: 'var(--color-surface)' }}
+            style={{
+              width: 'var(--sidebar-width)',
+              flexShrink: 0,
+              overflow: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
             role="complementary"
             aria-label="Barra lateral"
           >

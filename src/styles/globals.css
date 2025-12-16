@@ -3,49 +3,106 @@
 @tailwind utilities;
 
 /* ======================================================
-   CSS VARIABLES — SISTEMA DE TEMAS (ACESSÍVEL E LEGÍVEL)
+   SISTEMA DE DESIGN — HEYREADER
+   Design moderno, limpo e focado em leitura
    ====================================================== */
 
 :root {
-  /* 🎨 Cores principais */
-  --color-primary: #2563eb;      /* Azul forte, legível */
-  --color-secondary: #7c3aed;
-  --color-accent: #db2777;
+  /* 🎨 Paleta Principal — Tons Quentes e Confortáveis */
+  --color-primary: #6366f1;        /* Indigo suave e moderno */
+  --color-primary-hover: #4f46e5;
+  --color-primary-light: #818cf8;
+  --color-accent: #f43f5e;         /* Rose vibrante para destaques */
+  --color-success: #10b981;        /* Verde suave */
+  --color-warning: #f59e0b;        /* Âmbar */
+  --color-info: #3b82f6;          /* Azul claro */
 
-  /* 🧱 Fundos */
-  --color-background: #ffffff;
-  --color-surface: #f5f7fa;
-  --color-surface-hover: #e2e8f0;
+  /* 🧱 Fundos — Neutros e Respiráveis */
+  --color-background: #fafaf9;     /* Off-white quente */
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f5f5f4;
+  --color-surface-active: #e7e5e4;
 
-  /* ✍️ Texto */
-  --color-text-primary: #0f172a;   /* Alto contraste (AAA) */
-  --color-text-secondary: #334155; /* Subtítulos e labels */
-  --color-text-muted: #64748b;     /* Infos auxiliares */
+  /* ✍️ Texto — Hierarquia Clara */
+  --color-text-primary: #1c1917;   /* Stone 900 — Alto contraste */
+  --color-text-secondary: #57534e; /* Stone 600 — Subtítulos */
+  --color-text-tertiary: #78716c;  /* Stone 500 — Auxiliar */
+  --color-text-muted: #a8a29e;     /* Stone 400 — Placeholders */
+  --color-text-inverse: #fafaf9;   /* Para fundos escuros */
 
-  /* 🔲 Bordas */
-  --color-border: #e2e8f0;
+  /* 🔲 Bordas — Sutis */
+  --color-border: #e7e5e4;         /* Stone 200 */
+  --color-border-light: #f5f5f4;   /* Stone 100 */
+  --color-border-focus: #6366f1;   /* Primary para foco */
 
-  /* 🖋️ Tipografia */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  /* 🖋️ Tipografia — Legibilidade Máxima */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-  --font-serif: 'Georgia', 'Times New Roman', serif;
-  --font-mono: 'Monaco', 'Courier New', monospace;
+  --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Courier New', monospace;
+  --font-display: 'Inter', sans-serif;
 
-  /* 📐 Densidade */
-  --spacing-density-compact: 0.5rem;
-  --spacing-density-normal: 1rem;
-  --spacing-density-relaxed: 1.5rem;
+  /* 📏 Escala Tipográfica */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
 
-  /* 🧩 Bordas e sombras */
-  --border-radius: 0.5rem;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
-  --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 10px 20px -4px rgb(0 0 0 / 0.12);
+  /* 📐 Espaçamentos — Sistema 4px */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
 
-  /* ⏱️ Transições */
-  --transition-fast: 150ms ease;
-  --transition-normal: 300ms ease;
-  --transition-slow: 500ms ease;
+  /* 🧩 Bordas Arredondadas */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.5rem;     /* 8px */
+  --radius-lg: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  /* 🌫️ Sombras — Sutis e Elegantes */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+  --shadow-focus: 0 0 0 3px rgb(99 102 241 / 0.15);
+
+  /* ⏱️ Transições — Suaves e Naturais */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slower: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 📱 Breakpoints */
+  --screen-sm: 640px;
+  --screen-md: 768px;
+  --screen-lg: 1024px;
+  --screen-xl: 1280px;
+  --screen-2xl: 1536px;
+
+  /* 🎯 Layout */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 80px;
+  --max-content-width: 1200px;
+  --max-reading-width: 720px;
 }
 
 /* ======================================================
@@ -53,99 +110,38 @@
    ====================================================== */
 
 .dark {
-  --color-primary: #60a5fa;
-  --color-secondary: #a78bfa;
-  --color-accent: #f472b6;
+  --color-primary: #818cf8;
+  --color-primary-hover: #6366f1;
+  --color-primary-light: #a5b4fc;
+  --color-accent: #fb7185;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-info: #60a5fa;
 
-  --color-background: #0f172a;
-  --color-surface: #1e293b;
-  --color-surface-hover: #334155;
+  --color-background: #0c0a09;     /* Stone 950 */
+  --color-surface: #1c1917;        /* Stone 900 */
+  --color-surface-elevated: #292524; /* Stone 800 */
+  --color-surface-hover: #292524;
+  --color-surface-active: #44403c;
 
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5f5;
-  --color-text-muted: #94a3b8;
+  --color-text-primary: #fafaf9;   /* Stone 50 */
+  --color-text-secondary: #d6d3d1; /* Stone 300 */
+  --color-text-tertiary: #a8a29e;  /* Stone 400 */
+  --color-text-muted: #78716c;     /* Stone 500 */
+  --color-text-inverse: #1c1917;
 
-  --color-border: #334155;
-}
+  --color-border: #292524;         /* Stone 800 */
+  --color-border-light: #1c1917;   /* Stone 900 */
+  --color-border-focus: #818cf8;
 
-/* ======================================================
-   ☀️ SOLARIZED LIGHT (CORRIGIDO)
-   ====================================================== */
-
-.theme-solarized-light {
-  --color-primary: #2563eb;
-  --color-secondary: #0d9488;
-  --color-accent: #db2777;
-
-  --color-background: #fdf6e3;
-  --color-surface: #eee8d5;
-  --color-surface-hover: #e0dcc7;
-
-  --color-text-primary: #073642;
-  --color-text-secondary: #586e75;
-  --color-text-muted: #93a1a1;
-
-  --color-border: #e0dcc7;
-}
-
-/* ======================================================
-   🌑 SOLARIZED DARK (CORRIGIDO)
-   ====================================================== */
-
-.theme-solarized-dark {
-  --color-primary: #60a5fa;
-  --color-secondary: #2dd4bf;
-  --color-accent: #f472b6;
-
-  --color-background: #002b36;
-  --color-surface: #073642;
-  --color-surface-hover: #0f3a44;
-
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-
-  --color-border: #0f3a44;
-}
-
-/* ======================================================
-   🎯 FOCUS THEME (ALTA CONCENTRAÇÃO)
-   ====================================================== */
-
-.theme-focus {
-  --color-primary: #16a34a;
-  --color-secondary: #0284c7;
-  --color-accent: #f59e0b;
-
-  --color-background: #fafaf9;
-  --color-surface: #f4f4f5;
-  --color-surface-hover: #e4e4e7;
-
-  --color-text-primary: #18181b;
-  --color-text-secondary: #3f3f46;
-  --color-text-muted: #71717a;
-
-  --color-border: #e4e4e7;
-}
-
-/* ======================================================
-   🧘 MINIMAL (ALTO CONTRASTE REAL)
-   ====================================================== */
-
-.theme-minimal {
-  --color-primary: #000000;
-  --color-secondary: #262626;
-  --color-accent: #737373;
-
-  --color-background: #ffffff;
-  --color-surface: #f8f8f8;
-  --color-surface-hover: #e5e5e5;
-
-  --color-text-primary: #000000;
-  --color-text-secondary: #262626;
-  --color-text-muted: #737373;
-
-  --color-border: #e5e5e5;
+  /* Sombras mais sutis no dark */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.4), 0 8px 10px -6px rgb(0 0 0 / 0.4);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+  --shadow-focus: 0 0 0 3px rgb(129 140 248 / 0.25);
 }
 
 /* ======================================================
@@ -153,6 +149,16 @@
    ====================================================== */
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   html, body, #root {
     margin: 0;
     padding: 0;
@@ -164,131 +170,343 @@
     background-color: var(--color-background);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
     transition:
-      background-color var(--transition-normal),
-      color var(--transition-normal);
+      background-color var(--transition-base),
+      color var(--transition-base);
   }
 
-  /* ♿ Alto contraste forçado */
+  /* Títulos */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+  h3 { font-size: var(--text-2xl); }
+  h4 { font-size: var(--text-xl); }
+  h5 { font-size: var(--text-lg); }
+  h6 { font-size: var(--text-base); }
+
+  /* Links */
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  /* ♿ Acessibilidade */
   @media (prefers-contrast: high) {
     :root {
       --color-text-primary: #000000;
       --color-background: #ffffff;
+      --color-border: #000000;
     }
 
     .dark {
       --color-text-primary: #ffffff;
       --color-background: #000000;
+      --color-border: #ffffff;
     }
   }
 
-  /* 💤 Redução de movimento */
+  /* 💤 Respeitar preferência de animação reduzida */
   @media (prefers-reduced-motion: reduce) {
-    * {
-      animation: none !important;
-      transition: none !important;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
+  }
+
+  /* Focus visible para acessibilidade */
+  *:focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 }
 
 /* ======================================================
-   🧩 COMPONENTES
+   🧩 COMPONENTES BASE
    ====================================================== */
 
 @layer components {
+  /* Card elevado e moderno */
   .card {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
+    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
-    padding: 1.5rem;
+    padding: var(--space-6);
+    transition: 
+      box-shadow var(--transition-base),
+      transform var(--transition-base),
+      border-color var(--transition-base);
   }
 
+  .card-hover:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--color-border-focus);
+  }
+
+  .card-flat {
+    box-shadow: none;
+    border: 1px solid var(--color-border-light);
+  }
+
+  /* Botões — Sistema completo */
   .btn {
-    padding: 0.5rem 1rem;
-    border-radius: var(--border-radius);
-    font-weight: 500;
-    transition: opacity var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: 
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+    user-select: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .btn-primary {
     background-color: var(--color-primary);
-    color: #ffffff;
+    color: white;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-md);
   }
 
   .btn-secondary {
-    background-color: var(--color-secondary);
-    color: #ffffff;
+    background-color: var(--color-surface-hover);
+    color: var(--color-text-primary);
   }
 
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-surface-active);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text-primary);
+  }
+
+  .btn-danger {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background-color: #e11d48;
+  }
+
+  .btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  .btn-lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-base);
+  }
+
+  /* Inputs modernos */
   .input {
     width: 100%;
-    padding: 0.5rem 0.75rem;
-    border-radius: var(--border-radius);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
     background-color: var(--color-surface);
     color: var(--color-text-primary);
     border: 1px solid var(--color-border);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    transition: 
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .input:hover {
+    border-color: var(--color-text-tertiary);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: var(--shadow-focus);
   }
 
   .input::placeholder {
     color: var(--color-text-muted);
   }
 
-  /* Botão de limpar busca */
-  .search-clear-button:hover {
+  /* Badge moderno */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .badge-primary {
+    background-color: rgb(99 102 241 / 0.1);
+    color: var(--color-primary);
+  }
+
+  .badge-success {
+    background-color: rgb(16 185 129 / 0.1);
+    color: var(--color-success);
+  }
+
+  .badge-warning {
+    background-color: rgb(245 158 11 / 0.1);
+    color: var(--color-warning);
+  }
+
+  .badge-secondary {
     background-color: var(--color-surface-hover);
+    color: var(--color-text-secondary);
   }
 
-  .search-clear-button:hover svg {
-    color: var(--color-text-primary);
+  /* Divider */
+  .divider {
+    height: 1px;
+    background-color: var(--color-border);
+    border: none;
+    margin: var(--space-6) 0;
   }
 
-  .search-clear-button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+  /* Container responsivo */
+  .container {
+    width: 100%;
+    max-width: var(--max-content-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
   }
 
-  .search-clear-button:hover svg {
-    color: var(--color-text-primary);
-  }
-
-  .search-clear-button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-  }
-
-  /* 📐 Densidade */
-  .density-compact { padding: var(--spacing-density-compact); }
-  .density-normal { padding: var(--spacing-density-normal); }
-  .density-relaxed { padding: var(--spacing-density-relaxed); }
-
-  /* 🧵 Scrollbar */
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background-color: var(--color-surface);
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--color-text-muted);
-    border-radius: 999px;
+  .container-narrow {
+    max-width: var(--max-reading-width);
   }
 }
 
 /* ======================================================
-   ✨ ANIMAÇÕES (LEVE)
+   🎨 UTILIDADES
    ====================================================== */
 
 @layer utilities {
+  /* Texto truncado */
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Scroll suave */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-tertiary);
+  }
+
+  /* Animações suaves */
   .animate-fade-in {
-    animation: fadeIn 250ms ease;
+    animation: fadeIn var(--transition-base) ease-in;
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Estados de hover suaves */
+  .hover-lift {
+    transition: transform var(--transition-fast);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
   }
 }
+
