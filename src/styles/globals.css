@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables para Temas Customizáveis */
+:root {
+  /* Cores principais */
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  --color-accent: #ec4899;
+  --color-background: #ffffff;
+  --color-surface: #f3f4f6;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'Monaco', 'Courier New', monospace;
+
+  /* Densidade de espaçamento */
+  --spacing-density-compact: 0.5rem;
+  --spacing-density-normal: 1rem;
+  --spacing-density-relaxed: 1.5rem;
+
+  /* Bordas e sombras */
+  --border-radius: 0.5rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+  /* Transições */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+}
+
+/* Tema Escuro */
+.dark {
+  --color-primary: #60a5fa;
+  --color-secondary: #a78bfa;
+  --color-accent: #f472b6;
+  --color-background: #111827;
+  --color-surface: #1f2937;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #9ca3af;
+}
+
+/* Temas Customizados */
+.theme-solarized-light {
+  --color-primary: #268bd2;
+  --color-secondary: #2aa198;
+  --color-accent: #d33682;
+  --color-background: #fdf6e3;
+  --color-surface: #eee8d5;
+  --color-text-primary: #657b83;
+  --color-text-secondary: #93a1a1;
+}
+
+.theme-solarized-dark {
+  --color-primary: #268bd2;
+  --color-secondary: #2aa198;
+  --color-accent: #d33682;
+  --color-background: #002b36;
+  --color-surface: #073642;
+  --color-text-primary: #839496;
+  --color-text-secondary: #586e75;
+}
+
+.theme-focus {
+  --color-primary: #059669;
+  --color-secondary: #0891b2;
+  --color-accent: #f59e0b;
+  --color-background: #fafaf9;
+  --color-surface: #f5f5f4;
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #78716c;
+}
+
+.theme-minimal {
+  --color-primary: #000000;
+  --color-secondary: #404040;
+  --color-accent: #808080;
+  --color-background: #ffffff;
+  --color-surface: #fafafa;
+  --color-text-primary: #000000;
+  --color-text-secondary: #666666;
+}
+
+/* Base Styles */
+@layer base {
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-text-primary;
+    font-family: var(--font-sans);
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+  }
+
+  /* Acessibilidade: Alto Contraste */
+  @media (prefers-contrast: high) {
+    :root {
+      --color-text-primary: #000000;
+      --color-background: #ffffff;
+    }
+    
+    .dark {
+      --color-text-primary: #ffffff;
+      --color-background: #000000;
+    }
+  }
+
+  /* Acessibilidade: Redução de Movimento */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Componentes Customizados */
+@layer components {
+  .card {
+    @apply bg-surface rounded-lg shadow-md p-6 transition-all;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:opacity-90 focus:ring-primary;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:opacity-90 focus:ring-secondary;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary bg-background text-text-primary;
+  }
+
+  /* Layout Densidade */
+  .density-compact {
+    padding: var(--spacing-density-compact);
+  }
+
+  .density-normal {
+    padding: var(--spacing-density-normal);
+  }
+
+  .density-relaxed {
+    padding: var(--spacing-density-relaxed);
+  }
+
+  /* Scrollbar customizada */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+/* Animações */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn var(--transition-normal) ease-in;
+  }
+
+  .animate-slide-up {
+    animation: slideUp var(--transition-normal) ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
