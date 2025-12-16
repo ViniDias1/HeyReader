@@ -7,7 +7,7 @@ interface MainLayoutProps {
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({ children, sidebar }) => {
-  const { sidebarVisible, sidebarPosition, mode, compactMode } = useLayoutStore();
+  const { sidebarVisible, sidebarPosition, mode } = useLayoutStore();
 
   const isFullscreen = mode === 'fullscreen' || mode === 'focus';
   const showSidebar = sidebarVisible && !isFullscreen && sidebar;

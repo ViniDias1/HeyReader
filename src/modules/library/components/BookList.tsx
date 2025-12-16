@@ -7,7 +7,7 @@ interface BookListProps {
 }
 
 export const BookList: React.FC<BookListProps> = ({ onEdit }) => {
-  const { books, filters, setFilters, selectBook, deleteBook } = useLibraryStore();
+  const { books, filters, setFilters, deleteBook } = useLibraryStore();
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredBooks = books.filter((book) => {
